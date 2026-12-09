@@ -18,11 +18,6 @@ ratings:
     score: 5
   - category: "Value"
     score: 5
-photos:
-  - /img/airbnb/hoi-an-feb-2026/photo-1.jpg
-  - /img/airbnb/hoi-an-feb-2026/photo-2.jpg
-  - /img/airbnb/hoi-an-feb-2026/photo-3.jpg
-  - /img/airbnb/hoi-an-feb-2026/photo-4.jpg
 description: "An exceptional week-long stay in a beautifully designed house near Hội An's rice fields. High-standing property with traditional Vietnamese architecture and modern comforts."
 draft: false
 ---
