@@ -92,6 +92,6 @@ The agent follows these when building every page:
 
 ## Process repo
 
-Every step is stored in the `agentic-web-build` repo — the channel setup, stack, phases, skills spec, LLM-UI practices, security notes and example configs (`config/`). It lives at `/home/alx/code/agentic-web-build/` and is not yet published.
+Every step is stored in the `agentic-web-build` repo — the channel setup, stack, phases, skills spec, LLM-UI practices, security notes and example configs (`config/`). It lives at `/home/alx/code/agentic-web-build/` and is stored in the private `alx/agentic-web-build` repository on the Gitea instance — not published publicly.
 
 **Sources:** [Hermes Signal docs](https://hermesagent.com/docs/user-guide/messaging/signal) · [Hallmark](https://github.com/Nutlope/hallmark) · [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) · [LLM UI Smells](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb)
