@@ -5,6 +5,8 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '30 5 * * *'   # daily 05:30 UTC: pick up the rolling toulouse build
 
 permissions:
   contents: read
@@ -40,6 +42,18 @@ jobs:
       - name: Validate build (landing page test suite)
         working-directory: test
         run: npx playwright test
+      - name: Fetch Toulouse tracker build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Built on lamai270 and published as a rolling release asset; placed
+          # under public/ so it deploys with the site. Fail-loud: a missing
+          # asset must not silently drop the tracker from the live site.
+          gh release download toulouse-build --repo "$GITHUB_REPOSITORY" \
+            --pattern 'toulouse-airbus-monitoring.tar.gz' --output /tmp/toulouse.tar.gz
+          mkdir -p public/toulouse-airbus-monitoring
+          tar -xzf /tmp/toulouse.tar.gz -C public/toulouse-airbus-monitoring
+          echo "toulouse build fetched: $(du -sh public/toulouse-airbus-monitoring | cut -f1)"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
