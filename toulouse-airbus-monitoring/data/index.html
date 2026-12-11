@@ -1,0 +1,32 @@
+<!doctype html><html lang=en-gb><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Data · Toulouse Airbus Industrial Flow Tracker</title><meta name=description content="Downloadable datasets: daily and monthly aggregates, aircraft registry, events, and schema."><meta name=color-scheme content="dark"><meta name=theme-color content="#0b1220"><link rel=icon type=image/svg+xml href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1220'/%3E%3Cpath d='M5 21 L16 7 L27 21 L16 16.5 Z' fill='%234da3ff'/%3E%3Ccircle cx='16' cy='24' r='2' fill='%23f0b429'/%3E%3C/svg%3E"><meta property="og:type" content="website"><meta property="og:title" content="Data"><meta property="og:description" content="Downloadable datasets: daily and monthly aggregates, aircraft registry, events, and schema."><meta property="og:site_name" content="Toulouse Airbus Industrial Flow Tracker"><link rel=stylesheet href=/toulouse-airbus-monitoring/css/site.min.d084541560be3e29b1e02cec7583e25ff41e76a6f0d5e1ee205285ca1a892ae4.css><link rel=alternate type=application/json title=Indicators href=/toulouse-airbus-monitoring/data/indicators.json><script>window.SITE_BASE="/toulouse-airbus-monitoring/"</script></head><body><a class=skip-link href=#main>Skip to content</a><header class=site-header><div class="wrap header-inner"><a class=brand href=/><span class=brand-mark aria-hidden=true><svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="6" fill="#0b1220"/><path d="M5 21 16 7 27 21 16 16.5z" fill="#4da3ff"/><circle cx="16" cy="24" r="2" fill="#f0b429"/></svg>
+</span><span class=brand-text><strong>Toulouse Airbus</strong>
+<em>Industrial Flow Tracker</em>
+</span></a><button class=nav-toggle aria-expanded=false aria-controls=site-nav aria-label="Toggle navigation">☰</button><nav class=site-nav id=site-nav aria-label=Primary><a href=/>Overview</a>
+<a href=/activity/>Activity</a>
+<a href=/test-flights/>Test flights</a>
+<a href=/aircraft/>Aircraft</a>
+<a href=/beluga/>Beluga</a>
+<a href=/map/>Map</a>
+<a href=/analysis/>Analysis</a>
+<a href=/methodology/>Methodology</a>
+<a href=/data/>Data</a></nav></div></header><main id=main class=site-main><noscript><div class=noscript-notice role=note>This dashboard renders its indicators and charts with JavaScript. The
+underlying figures are published as static files under
+<a href=/toulouse-airbus-monitoring/data/>/data/</a> and remain available without it.</div></noscript><article class=page><div class=wrap><header class=page-header><h1>Data</h1><p class=page-desc>Downloadable datasets: daily and monthly aggregates, aircraft registry, events, and schema.</p></header><div class=page-content><p>All figures on this site are generated from the files below. They are the same
+static files the charts read; no runtime backend is involved.</p><h2 id=datasets>Datasets</h2><table><thead><tr><th>File</th><th>Contents</th></tr></thead><tbody><tr><td><code>downloads/daily_metrics.csv</code></td><td>One row per processed archive day</td></tr><tr><td><code>downloads/monthly_metrics.csv</code></td><td>Monthly aggregates</td></tr><tr><td><code>downloads/aircraft_registry.csv</code></td><td>One row per aircraft, with classification and evidence</td></tr><tr><td><code>downloads/events.csv</code></td><td>Detected industrial-activity events</td></tr><tr><td><code>downloads/data_quality.csv</code></td><td>Coverage and data-quality metrics</td></tr></tbody></table><h2 id=machine-readable-json>Machine-readable JSON</h2><p>The site reads <code>indicators.json</code>, <code>daily.json</code>, <code>monthly.json</code>,
+<code>aircraft.json</code>, <code>events.json</code>, <code>coverage.json</code>, and <code>quality.json</code> from
+<code>/data/</code>. These are generated at build time from the processed datasets.</p><h2 id=schema-and-licence>Schema and licence</h2><p>The aircraft registry, events, and metrics carry the fields documented on the
+<a href=/methodology/>methodology</a> page. Derived data is shared under the
+<strong>Open Database License (ODbL) 1.0</strong>, as is the source
+<a href=https://www.adsb.lol/docs/open-data/historical>adsb.lol</a> archive.</p></div></div></article></main><footer class=site-footer><div class=wrap><div class=footer-grid><div class=footer-col><h3>Data source</h3><p>Aircraft observations come from the
+<a href=https://www.adsb.lol/docs/open-data/historical rel=noopener>adsb.lol historical archive (globe_history_2026)</a>,
+published under the
+<a href=https://opendatacommons.org/licenses/odbl/1-0/ rel=noopener>Open Database License (ODbL) 1.0</a>.
+Derived datasets are shared under the same licence.</p></div><div class=footer-col><h3>Scope & limits</h3><p>This site observes aircraft movements around Toulouse-Blagnac (LFBO / TLS).
+ADS-B coverage is incomplete: the absence of a recorded observation does
+not establish the absence of aircraft activity. Nothing here measures
+Airbus production output, aircraft completion, customer delivery, or
+manufacturing milestones.</p></div><div class=footer-col><h3>Method</h3><p>Every figure is a direct observation or an explicitly labelled
+aggregate. Candidate test flights are ADS-B-derived candidates, not
+official Airbus flight-test statistics. See the
+<a href=/methodology/>methodology</a>.</p></div></div><p class=footer-meta>Reporting period · Data
+· Built as a static site; no runtime backend.</p></div></footer><script src=/toulouse-airbus-monitoring/vendor/chart.umd.min.js defer></script><script src=/toulouse-airbus-monitoring/vendor/leaflet.js defer></script><link rel=stylesheet href=/toulouse-airbus-monitoring/vendor/leaflet.css><script src=/toulouse-airbus-monitoring/js/site.min.524614657166d6e51864fa84880ff8d37fa9a4226130d4c0e9b2da805430d077.js defer></script></body></html>

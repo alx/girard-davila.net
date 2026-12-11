@@ -1,0 +1,14 @@
+{
+  "metrics": {
+    "days_available": 60,
+    "days_processed": 60,
+    "coverage_pct": 100.0,
+    "aircraft_records": 4984,
+    "total_observations": 3040957
+  },
+  "meta": {
+    "tier": "public",
+    "cutoff": "2026-12-04",
+    "generated_at": "2026-12-11T13:41:49Z"
+  }
+}

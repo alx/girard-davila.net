@@ -1,0 +1,57 @@
+{
+  "generated_at": "2026-12-11T13:41:49Z",
+  "reporting_period": {
+    "first_date": "2026-01-01",
+    "last_date": "2026-12-03",
+    "days_processed": 60
+  },
+  "cards": [
+    {
+      "key": "unique_aircraft",
+      "label": "Unique aircraft observed",
+      "value": 4984,
+      "note": "distinct ICAO hex in the processed 2026 archive"
+    },
+    {
+      "key": "airbus_candidates",
+      "label": "Airbus-related aircraft",
+      "value": 186,
+      "note": "classified test candidates and Beluga freighters"
+    },
+    {
+      "key": "new_aircraft",
+      "label": "Newly observed aircraft",
+      "value": 4984,
+      "note": "first observed in the available dataset"
+    },
+    {
+      "key": "test_movements",
+      "label": "Candidate test-flight movements",
+      "value": 1177,
+      "note": "ADS-B-derived candidates, not official Airbus statistics"
+    },
+    {
+      "key": "beluga_movements",
+      "label": "Beluga transport movements",
+      "value": 236,
+      "note": "Beluga freighter observations"
+    },
+    {
+      "key": "days_processed",
+      "label": "Days successfully processed",
+      "value": 60,
+      "note": "archive days parsed into the dataset"
+    }
+  ],
+  "detail": {
+    "test_candidate_aircraft": 177,
+    "beluga_aircraft": 9,
+    "candidate_movements": 1222,
+    "coverage_pct": 100.0
+  },
+  "meta": {
+    "tier": "public",
+    "cutoff": "2026-12-04",
+    "generated_at": "2026-12-11T13:41:49Z"
+  }
+}

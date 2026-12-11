@@ -1,0 +1,53 @@
+<!doctype html><html lang=en-gb><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Methodology · Toulouse Airbus Industrial Flow Tracker</title><meta name=description content="How the data is collected, processed, classified, and what it can and cannot show."><meta name=color-scheme content="dark"><meta name=theme-color content="#0b1220"><link rel=icon type=image/svg+xml href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1220'/%3E%3Cpath d='M5 21 L16 7 L27 21 L16 16.5 Z' fill='%234da3ff'/%3E%3Ccircle cx='16' cy='24' r='2' fill='%23f0b429'/%3E%3C/svg%3E"><meta property="og:type" content="website"><meta property="og:title" content="Methodology"><meta property="og:description" content="How the data is collected, processed, classified, and what it can and cannot show."><meta property="og:site_name" content="Toulouse Airbus Industrial Flow Tracker"><link rel=stylesheet href=/toulouse-airbus-monitoring/css/site.min.d084541560be3e29b1e02cec7583e25ff41e76a6f0d5e1ee205285ca1a892ae4.css><link rel=alternate type=application/json title=Indicators href=/toulouse-airbus-monitoring/data/indicators.json><script>window.SITE_BASE="/toulouse-airbus-monitoring/"</script></head><body><a class=skip-link href=#main>Skip to content</a><header class=site-header><div class="wrap header-inner"><a class=brand href=/><span class=brand-mark aria-hidden=true><svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="6" fill="#0b1220"/><path d="M5 21 16 7 27 21 16 16.5z" fill="#4da3ff"/><circle cx="16" cy="24" r="2" fill="#f0b429"/></svg>
+</span><span class=brand-text><strong>Toulouse Airbus</strong>
+<em>Industrial Flow Tracker</em>
+</span></a><button class=nav-toggle aria-expanded=false aria-controls=site-nav aria-label="Toggle navigation">☰</button><nav class=site-nav id=site-nav aria-label=Primary><a href=/>Overview</a>
+<a href=/activity/>Activity</a>
+<a href=/test-flights/>Test flights</a>
+<a href=/aircraft/>Aircraft</a>
+<a href=/beluga/>Beluga</a>
+<a href=/map/>Map</a>
+<a href=/analysis/>Analysis</a>
+<a href=/methodology/>Methodology</a>
+<a href=/data/>Data</a></nav></div></header><main id=main class=site-main><noscript><div class=noscript-notice role=note>This dashboard renders its indicators and charts with JavaScript. The
+underlying figures are published as static files under
+<a href=/toulouse-airbus-monitoring/data/>/data/</a> and remain available without it.</div></noscript><article class=page><div class=wrap><header class=page-header><h1>Methodology</h1><p class=page-desc>How the data is collected, processed, classified, and what it can and cannot show.</p></header><div class=page-content><h2 id=data-source>Data source</h2><p>Aircraft observations come from the <strong>adsb.lol historical archive</strong>
+(<code>globe_history_2026</code>), a daily worldwide record of ADS-B and MLAT positions.
+Each daily release is a multipart tar archive containing one gzip-compressed
+JSON trace file per aircraft, plus an aircraft reference database.</p><p>The dataset is published under the <strong>Open Database License (ODbL) 1.0</strong>. The
+derived database and related outputs are shared under the same licence. This
+site does not claim ownership of the original observations.</p><h2 id=trace-format>Trace format</h2><p>Each trace file holds an ICAO hex, registration, type, description, a base
+timestamp, and an array of position points. Each point carries a relative
+timestamp, latitude, longitude, altitude (or <code>"ground"</code>), ground speed, track,
+a flags bitfield, vertical rate, an optional aircraft-detail object, and a
+position source (<code>adsb_icao</code>, <code>mlat</code>, and others).</p><h2 id=processing>Processing</h2><ol><li><strong>Discovery</strong> — available daily releases are enumerated from the archive.</li><li><strong>Download</strong> — multipart parts are reassembled and verified; downloads are
+resumable.</li><li><strong>Parse</strong> — a Rust extractor reads the gzip-compressed traces, applies the
+geographic filter, and keeps only points inside the configured areas.</li><li><strong>Daily tier</strong> — points are collapsed to one row per aircraft per day.</li><li><strong>Classification</strong> — each aircraft is classified against version-controlled
+rules (see below).</li><li><strong>Metrics</strong> — daily and monthly aggregates are computed.</li></ol><p>The full 2026 archive is about 1.2 TB; the pipeline processes it one day at a
+time and discards each raw archive after parsing, so no machine needs the full
+dataset at once.</p><h2 id=geographic-areas>Geographic areas</h2><p>Areas are editable configuration, not hard-coded. The primary area is a
+configurable radius around Toulouse-Blagnac (LFBO); a wider observation area
+and nearby airfields are configured separately so their traffic is not
+misattributed to LFBO. Geographic tests use great-circle distance, not
+rectangular latitude/longitude bounds.</p><h2 id=classification>Classification</h2><p>Aircraft are classified from multiple independent signals — registration
+prefix, callsign prefix, and aircraft type — combined into a confidence level:</p><ul><li><strong>CONFIRMED</strong> — two or more independent strong signals.</li><li><strong>HIGH</strong> — one strong signal plus corroborating context.</li><li><strong>PROBABLE</strong> — a single strong signal.</li><li><strong>POSSIBLE</strong> — weak evidence only.</li><li><strong>UNKNOWN</strong> — insufficient evidence.</li></ul><p>Every classification carries an explicit evidence string. An Airbus-built
+airliner in ordinary service is reported as context, <strong>not</strong> as industrial
+activity.</p><h2 id=limitations>Limitations</h2><ul><li>ADS-B coverage is incomplete. The absence of a recorded observation does not
+establish the absence of aircraft activity.</li><li>&ldquo;First observed&rdquo; means first observed <strong>in the available dataset</strong>, not a
+first-ever flight. An aircraft may have flown elsewhere previously.</li><li>ADS-B observations do not prove aircraft completion, factory output, customer
+delivery, or manufacturing milestones.</li><li>Candidate test flights are observed local flight patterns, not official
+Airbus flight-test records.</li></ul><h2 id=update-frequency>Update frequency</h2><p>The archive publishes one release per day. The site is regenerated after each
+day is ingested; the reporting period always ends at the latest successfully
+published archive day.</p></div></div></article></main><footer class=site-footer><div class=wrap><div class=footer-grid><div class=footer-col><h3>Data source</h3><p>Aircraft observations come from the
+<a href=https://www.adsb.lol/docs/open-data/historical rel=noopener>adsb.lol historical archive (globe_history_2026)</a>,
+published under the
+<a href=https://opendatacommons.org/licenses/odbl/1-0/ rel=noopener>Open Database License (ODbL) 1.0</a>.
+Derived datasets are shared under the same licence.</p></div><div class=footer-col><h3>Scope & limits</h3><p>This site observes aircraft movements around Toulouse-Blagnac (LFBO / TLS).
+ADS-B coverage is incomplete: the absence of a recorded observation does
+not establish the absence of aircraft activity. Nothing here measures
+Airbus production output, aircraft completion, customer delivery, or
+manufacturing milestones.</p></div><div class=footer-col><h3>Method</h3><p>Every figure is a direct observation or an explicitly labelled
+aggregate. Candidate test flights are ADS-B-derived candidates, not
+official Airbus flight-test statistics. See the
+<a href=/methodology/>methodology</a>.</p></div></div><p class=footer-meta>Reporting period · Methodology
+· Built as a static site; no runtime backend.</p></div></footer><script src=/toulouse-airbus-monitoring/vendor/chart.umd.min.js defer></script><script src=/toulouse-airbus-monitoring/vendor/leaflet.js defer></script><link rel=stylesheet href=/toulouse-airbus-monitoring/vendor/leaflet.css><script src=/toulouse-airbus-monitoring/js/site.min.524614657166d6e51864fa84880ff8d37fa9a4226130d4c0e9b2da805430d077.js defer></script></body></html>

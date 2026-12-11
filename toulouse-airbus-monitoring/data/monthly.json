@@ -1,0 +1,49 @@
+{
+  "months": [
+    {
+      "month": "2026-01",
+      "days": 31,
+      "unique_aircraft": 12395,
+      "airbus_candidates": 394,
+      "test_flight_candidates": 373,
+      "beluga_movements": 115,
+      "new_aircraft": 3443,
+      "total_points": 1099556
+    },
+    {
+      "month": "2026-02",
+      "days": 20,
+      "unique_aircraft": 8865,
+      "airbus_candidates": 465,
+      "test_flight_candidates": 453,
+      "beluga_movements": 82,
+      "new_aircraft": 841,
+      "total_points": 1178705
+    },
+    {
+      "month": "2026-11",
+      "days": 6,
+      "unique_aircraft": 3016,
+      "airbus_candidates": 220,
+      "test_flight_candidates": 216,
+      "beluga_movements": 26,
+      "new_aircraft": 501,
+      "total_points": 483867
+    },
+    {
+      "month": "2026-12",
+      "days": 3,
+      "unique_aircraft": 1452,
+      "airbus_candidates": 143,
+      "test_flight_candidates": 135,
+      "beluga_movements": 13,
+      "new_aircraft": 199,
+      "total_points": 278829
+    }
+  ],
+  "meta": {
+    "tier": "public",
+    "cutoff": "2026-12-04",
+    "generated_at": "2026-12-11T13:41:49Z"
+  }
+}
