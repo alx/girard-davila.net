@@ -51,12 +51,12 @@ jobs:
           # asset must not silently drop the tracker from the live site.
           gh release download toulouse-build --repo "$GITHUB_REPOSITORY" \
             --pattern 'toulouse-airbus-monitoring.tar.gz' --output /tmp/toulouse.tar.gz
-          # The tarball is now the multi-site bundle: airbus-monitoring/
-          # holds the portal at its root plus one subfolder per site
-          # (toulouse/, mirabel/, mobile/). It is placed at public/airbus-monitoring/.
-          mkdir -p public/airbus-monitoring
-          tar -xzf /tmp/toulouse.tar.gz -C public/airbus-monitoring
-          echo "airbus-monitoring build fetched: $(du -sh public/airbus-monitoring | cut -f1)"
+          # The tarball is the multi-site bundle: the portal at its root plus
+          # one subfolder per site (toulouse/, mirabel/, mobile/). It is placed
+          # at public/airbus-tracker/, served at /airbus-tracker/.
+          mkdir -p public/airbus-tracker
+          tar -xzf /tmp/toulouse.tar.gz -C public/airbus-tracker
+          echo "airbus-tracker build fetched: $(du -sh public/airbus-tracker | cut -f1)"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
