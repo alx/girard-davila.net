@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page not found</title>
+<meta name="robots" content="noindex">
+<script>
+  // Deep links under the old tracker path must follow the move to
+  // /airbus-monitoring/toulouse/. GitHub Pages serves this 404 for any missing
+  // path, so a request like /toulouse-airbus-monitoring/aircraft/3c4b35/ is
+  // rewritten here rather than dead-ending. The root redirect is a static file.
+  (function () {
+    var OLD = "/toulouse-airbus-monitoring/";
+    var NEW = "/airbus-monitoring/toulouse/";
+    var p = location.pathname;
+    if (p.indexOf(OLD) === 0) {
+      location.replace(NEW + p.slice(OLD.length) + location.search + location.hash);
+    }
+  })();
+</script>
+</head>
+<body>
+<h1>Page not found</h1>
+<p><a href="/">Home</a> · <a href="/airbus-monitoring/">Airbus Monitoring</a></p>
+</body>
+</html>
