@@ -6,7 +6,7 @@ on:
   pull_request:
   workflow_dispatch:
   schedule:
-    - cron: '30 5 * * *'   # daily 05:30 UTC: pick up the rolling toulouse build
+    - cron: '30 5 * * *'   # daily 05:30 UTC: pick up the rolling toulouse + xmas builds
 
 permissions:
   contents: read
@@ -57,6 +57,19 @@ jobs:
           mkdir -p public/airbus-tracker
           tar -xzf /tmp/toulouse.tar.gz -C public/airbus-tracker
           echo "airbus-tracker build fetched: $(du -sh public/airbus-tracker | cut -f1)"
+      - name: Fetch Santa Xmas 2026 build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Built from alx/Santa (xmas-2026 branch) and published as a rolling
+          # release asset on this repo; extracted to public/xmas-2026/, served
+          # at /xmas-2026/. Fail-loud: a missing asset must not silently drop
+          # the site.
+          gh release download xmas-build --repo "$GITHUB_REPOSITORY" \
+            --pattern 'xmas-2026-build.tar.gz' --output /tmp/xmas-2026.tar.gz
+          mkdir -p public/xmas-2026
+          tar -xzf /tmp/xmas-2026.tar.gz -C public/xmas-2026
+          echo "xmas-2026 build fetched: $(du -sh public/xmas-2026 | cut -f1)"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
