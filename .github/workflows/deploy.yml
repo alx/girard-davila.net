@@ -53,10 +53,10 @@ jobs:
             --pattern 'toulouse-airbus-monitoring.tar.gz' --output /tmp/toulouse.tar.gz
           # The tarball is the multi-site bundle: the portal at its root plus
           # one subfolder per site (toulouse/, mirabel/, mobile/). It is placed
-          # at public/airbus-tracker/, served at /airbus-tracker/.
-          mkdir -p public/airbus-tracker
-          tar -xzf /tmp/toulouse.tar.gz -C public/airbus-tracker
-          echo "airbus-tracker build fetched: $(du -sh public/airbus-tracker | cut -f1)"
+          # at public/airframe-flow/, served at /airframe-flow/.
+          mkdir -p public/airframe-flow
+          tar -xzf /tmp/toulouse.tar.gz -C public/airframe-flow
+          echo "airframe-flow build fetched: $(du -sh public/airframe-flow | cut -f1)"
       - name: Fetch Santa Xmas 2026 build
         env:
           GH_TOKEN: ${{ github.token }}

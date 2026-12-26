@@ -5,17 +5,19 @@
 <title>Page not found</title>
 <meta name="robots" content="noindex">
 <script>
-  // Two old paths must follow the moves to /airbus-tracker/:
-  //   /toulouse-airbus-monitoring/*  -> /airbus-tracker/toulouse/*
-  //   /airbus-monitoring/*           -> /airbus-tracker/*
+  // Old paths must follow the moves to /airframe-flow/:
+  //   /airbus-tracker/*              -> /airframe-flow/*
+  //   /toulouse-airbus-monitoring/*  -> /airframe-flow/toulouse/*
+  //   /airbus-monitoring/*           -> /airframe-flow/*
   // GitHub Pages serves this 404 for any missing path, so a deep link like
   // /toulouse-airbus-monitoring/aircraft/3c4b35/ is rewritten here rather
   // than dead-ending. The root redirects are static files.
   (function () {
     var p = location.pathname;
     var rules = [
-      ["/toulouse-airbus-monitoring/", "/airbus-tracker/toulouse/"],
-      ["/airbus-monitoring/", "/airbus-tracker/"],
+      ["/airbus-tracker/", "/airframe-flow/"],
+      ["/toulouse-airbus-monitoring/", "/airframe-flow/toulouse/"],
+      ["/airbus-monitoring/", "/airframe-flow/"],
     ];
     for (var i = 0; i < rules.length; i++) {
       var oldPrefix = rules[i][0];
@@ -30,6 +32,6 @@
 </head>
 <body>
 <h1>Page not found</h1>
-<p><a href="/">Home</a> · <a href="/airbus-tracker/">Airbus Monitoring</a></p>
+<p><a href="/">Home</a> · <a href="/airframe-flow/">Airframe Flow</a></p>
 </body>
 </html>
